@@ -268,7 +268,7 @@ export default function Quote({ preselected }) {
                         return (
                           <label
                             key={value}
-                            className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-gold/30 ${
+                            className={`flex min-w-0 cursor-pointer flex-col items-start gap-3 rounded-xl border p-3.5 transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-gold/30 sm:flex-row sm:items-center sm:p-4 ${
                               checked
                                 ? 'border-navy bg-navy text-white'
                                 : errors.propertyType
@@ -290,9 +290,9 @@ export default function Quote({ preselected }) {
                             <span className={`grid size-10 shrink-0 place-items-center rounded-lg ${checked ? 'bg-gold text-navy' : 'bg-slate-100 text-navy'}`}>
                               <Icon className="size-5" aria-hidden="true" />
                             </span>
-                            <span className="leading-tight">
-                              <span className={`block font-bold ${checked ? 'text-white' : 'text-navy'}`}>{value}</span>
-                              <span className={`text-xs ${checked ? 'text-white/70' : 'text-slate-500'}`}>{hint}</span>
+                            <span className="min-w-0 leading-tight">
+                              <span className={`block text-[15px] font-bold break-words sm:text-base ${checked ? 'text-white' : 'text-navy'}`}>{value}</span>
+                              <span className={`mt-0.5 block text-xs break-words ${checked ? 'text-white/70' : 'text-slate-500'}`}>{hint}</span>
                             </span>
                           </label>
                         )
