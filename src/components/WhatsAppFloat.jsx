@@ -33,7 +33,7 @@ export default function WhatsAppFloat() {
       onMouseLeave={() => setExpanded(false)}
       onFocus={() => setExpanded(true)}
       onBlur={() => setExpanded(false)}
-      className="animate-wa-pulse group fixed right-5 bottom-5 z-[9999] flex h-14 items-center rounded-full bg-whatsapp pr-[15px] pl-[15px] text-white shadow-[0_14px_30px_-8px_rgb(37_211_102_/_0.6)] transition-colors hover:bg-whatsapp-deep sm:right-7 sm:bottom-7 sm:h-16 sm:pr-[18px] sm:pl-[18px]"
+      className="animate-wa-pulse group fixed right-5 bottom-24 z-[9999] flex h-14 items-center rounded-full bg-whatsapp pr-[15px] pl-[15px] text-white shadow-[0_14px_30px_-8px_rgb(37_211_102_/_0.6)] transition-colors hover:bg-whatsapp-deep sm:right-7 sm:bottom-24 sm:h-16 sm:pr-[18px] sm:pl-[18px]"
     >
       <WhatsAppIcon className="size-[26px] shrink-0 sm:size-7" />
       <span
