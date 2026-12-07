@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!--
+      Static copy of the React quote form (src/components/Quote.jsx) so Netlify
+      Forms can detect it at deploy time. Field names must match exactly.
+    -->
+    <form name="quote-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="quote-request" />
+      <input type="hidden" name="subject" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="email" name="email" />
+      <input type="radio" name="propertyType" value="Residential" />
+      <input type="radio" name="propertyType" value="Commercial" />
+      <select name="solution"><option value="">Select</option></select>
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

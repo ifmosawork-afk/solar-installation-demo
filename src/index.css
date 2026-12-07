@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Default values mirror src/config/siteConfig.js `colors`;
+ * src/main.jsx re-applies the config values at startup so editing the config
+ * is all that's needed to recolour the site.
+ */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-navy: #0b1b33;
+  --color-navy-deep: #06111f;
+  --color-navy-soft: #16294a;
+  --color-gold: #f2b322;
+  --color-gold-deep: #d99a0b;
+  --color-gold-soft: #fdf4dc;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-deep: #1ebe5b;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-slate-600;
+  }
+  h1, h2, h3, h4 {
+    @apply text-navy tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  dialog::backdrop {
+    background: rgb(6 17 31 / 0.78);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase;
+  color: var(--eyebrow-color, var(--color-gold-deep));
+  &::before {
+    content: "";
+    @apply h-px w-8 bg-current;
+  }
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold tracking-wide uppercase transition duration-300 ease-out-soft active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-gold text-navy shadow-[0_10px_30px_-12px_rgb(242_179_34_/_0.65)] hover:-translate-y-0.5 hover:bg-gold-deep;
+}
+@utility btn-dark {
+  @apply btn bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-soft;
+}
+@utility btn-ghost-light {
+  @apply btn border border-white/40 text-white backdrop-blur-sm hover:border-white hover:bg-white/10;
+}
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-white hover:-translate-y-0.5 hover:bg-whatsapp-deep;
+}
+
+/* Scroll-reveal (subtle). Disabled for users who prefer reduced motion. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: hero-in 0.8s var(--ease-out-soft) var(--reveal-delay, 0ms) both;
+}
+.animate-hero-in {
+  animation: hero-in 0.9s var(--ease-out-soft) both;
+}
+.animate-hero-zoom {
+  animation: hero-zoom 2.4s var(--ease-out-soft) both;
+}
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.5); }
+  70% { box-shadow: 0 0 0 16px rgb(37 211 102 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); }
+}
+.animate-wa-pulse {
+  animation: wa-pulse 2.6s ease-out 3s 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal.is-visible { opacity: 1; animation: none; }
+  .animate-hero-in, .animate-hero-zoom, .animate-wa-pulse { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
